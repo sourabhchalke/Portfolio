@@ -5,6 +5,7 @@ import { personalData } from "./data/personalData";
 import Certifications from "./sections/Certifications";
 import Education from "./sections/Education";
 import Projects from "./sections/Projects";
+import Resume from "./sections/Resume";
 
 import Skills from "./sections/Skills";
 
@@ -21,6 +22,7 @@ function App() {
       <Projects/>
       <Education/>
       <Certifications/>
+      <Resume/>
     </div>
   );
 }
