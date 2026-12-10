@@ -1,4 +1,5 @@
 import SectionTitle from "./components/SectionTitle";
+import SocialLinks from "./components/SocialLinks";
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
         title="Who I Am"
         description="A little introduction about myself."
       />
+      <SocialLinks/>
     </div>
   );
 }
