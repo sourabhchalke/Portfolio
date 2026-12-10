@@ -1,14 +1,13 @@
-
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Mail } from "lucide-react";
+import { personalData } from "../data/personalData";
 
 const SocialLinks = () => {
   return (
     <div className="flex items-center gap-4">
-
       {/* GitHub */}
       <a
-        href="https://github.com/your-username"
+        href={personalData.github}
         target="_blank"
         rel="noopener noreferrer"
         className="text-gray-400 hover:text-white transition-colors"
@@ -19,7 +18,7 @@ const SocialLinks = () => {
 
       {/* LinkedIn */}
       <a
-        href="https://linkedin.com/in/your-username"
+        href={personalData.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         className="text-gray-400 hover:text-white transition-colors"
@@ -30,13 +29,12 @@ const SocialLinks = () => {
 
       {/* Email */}
       <a
-        href="mailto:your-email@example.com"
+        href={`mailto:${personalData.email}`}
         className="text-gray-400 hover:text-white transition-colors"
         aria-label="Email"
       >
         <Mail size={22} />
       </a>
-
     </div>
   );
 };
