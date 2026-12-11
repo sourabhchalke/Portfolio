@@ -1,3 +1,4 @@
+
 import SectionTitle from "./components/SectionTitle";
 
 import SocialLinks from "./components/SocialLinks";
@@ -6,6 +7,7 @@ import Certifications from "./sections/Certifications";
 import Education from "./sections/Education";
 import Projects from "./sections/Projects";
 import Resume from "./sections/Resume";
+import Contact from "./sections/Contact";
 
 import Skills from "./sections/Skills";
 
@@ -23,6 +25,7 @@ function App() {
       <Education/>
       <Certifications/>
       <Resume/>
+      <Contact/>
     </div>
   );
 }
