@@ -11,6 +11,7 @@ import Contact from "./sections/Contact";
 
 import Skills from "./sections/Skills";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
       <Certifications/>
       <Resume/>
       <Contact/>
+      <Footer/>
     </div>
     </>
   );
