@@ -10,10 +10,14 @@ import Resume from "./sections/Resume";
 import Contact from "./sections/Contact";
 
 import Skills from "./sections/Skills";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
+    <>
+    <Navbar/>
     <div>
+      
       <SectionTitle
         eyebrow={personalData.about.introduction}
         title={personalData.title}
@@ -27,6 +31,7 @@ function App() {
       <Resume/>
       <Contact/>
     </div>
+    </>
   );
 }
 
