@@ -1,6 +1,17 @@
 
 import { useState, useEffect } from "react";
 
+import {
+  ArrowUp,
+  Code2,
+  Heart,
+} from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
+
 const Footer = () => {
   const [showButton, setShowButton] = useState(false);
 
@@ -14,7 +25,6 @@ const Footer = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
-
     handleScroll();
 
     return () => {
@@ -31,45 +41,58 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-slate-950 text-gray-300 py-8 border-t border-slate-800">
+    <footer className="relative overflow-hidden border-t border-slate-800 bg-slate-950 text-slate-300">
 
-      <div className="max-w-7xl mx-auto px-6">
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-blue-600/10 blur-[100px]" />
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="relative z-10 w-full md:w-[90%] lg:w-[80%] mx-auto mt-5 mb-5">
 
-          {/* Name and Copyright */}
+        {/* Main Footer Content */}
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+
+          {/* Logo and Copyright */}
           <div className="text-center md:text-left">
-            <h2 className="text-xl font-bold text-white">
-              Sourabh Chalke
-              <span className="text-blue-500">.</span>
-            </h2>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-white transition-colors hover:text-blue-400"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">
+                <Code2 size={20} />
+              </span>
 
-            <p className="text-sm text-gray-400 mt-2">
+              Sourabh
+              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                .
+              </span>
+            </a>
+
+            <p className="mt-3 text-sm text-slate-400">
               © {currentYear} Sourabh Chalke. All rights reserved.
             </p>
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3">
 
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/sourabhchalke"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="hover:text-blue-400 transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400"
             >
-              GitHub
+              <FaGithub size={20} />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/yourusername/"
+              href="https://www.linkedin.com/in/sourabh-chalke/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="hover:text-blue-400 transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400"
             >
-              LinkedIn
+              <FaLinkedin size={20} />
             </a>
 
           </div>
@@ -79,16 +102,42 @@ const Footer = () => {
             <button
               onClick={handleBackToTop}
               aria-label="Back to top"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg transition-all duration-300"
+              className="group flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-5 py-3 text-sm font-semibold text-blue-400 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-500 hover:text-white"
             >
-              ↑ Back to top
+              Back to Top
+
+              <ArrowUp
+                size={17}
+                className="transition-transform duration-300 group-hover:-translate-y-1"
+              />
             </button>
           )}
 
         </div>
 
-      </div>
+        {/* Divider */}
+        <div className="my-8 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
 
+        {/* Bottom Footer Text */}
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-slate-500 sm:flex-row">
+          <p>
+            Designed & Developed with{" "}
+            <Heart
+              size={13}
+              className="mx-1 inline-block fill-red-500 text-red-500"
+            />
+            by Sourabh Chalke
+          </p>
+
+          <a
+            href="#home"
+            className="transition-colors hover:text-blue-400"
+          >
+            Back to Home
+          </a>
+        </div>
+
+      </div>
     </footer>
   );
 };
