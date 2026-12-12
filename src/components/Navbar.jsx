@@ -75,7 +75,7 @@ const Navbar = () => {
           onClick={handleLinkClick}
           className="text-2xl font-extrabold tracking-tight text-white group"
         >
-          Portfolio
+          SC
           <span className="text-blue-500 group-hover:text-cyan-400 transition-colors">
             .
           </span>
