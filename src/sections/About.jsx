@@ -1,4 +1,3 @@
-
 import { personalData } from "../data/personalData";
 import SectionTitle from "../components/SectionTitle";
 
@@ -27,9 +26,9 @@ const About = () => {
     },
   ];
 
-  const introduction =
-    personalData.about?.introduction || personalData.intro;
-
+  const introduction = Array.isArray(personalData.about?.introduction)
+    ? personalData.about.introduction.join(" ")
+    : personalData.about?.introduction || personalData.intro;
   return (
     <section
       id="about"
@@ -39,9 +38,8 @@ const About = () => {
       <div className="absolute top-0 left-0 w-72 h-72 bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-{/* About section width */}
+      {/* About section width */}
       <div className="relative z-10 w-full md:w-[90%] lg:w-[85%] mx-auto">
-
         {/* Section Heading */}
         <SectionTitle
           title="About Me"
@@ -60,7 +58,6 @@ const About = () => {
 
         {/* Highlight Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
           {highlights.map((item) => (
             <div
               key={item.number}
@@ -71,10 +68,8 @@ const About = () => {
 
               {/* Card Content */}
               <div className="relative z-10">
-
                 {/* Number and Icon */}
                 <div className="flex items-center justify-between mb-7">
-
                   <span className="text-sm font-bold tracking-widest text-slate-500">
                     {item.number}
                   </span>
@@ -82,7 +77,6 @@ const About = () => {
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 border border-blue-500/20 flex items-center justify-center text-3xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                     {item.icon}
                   </div>
-
                 </div>
 
                 {/* Title */}
@@ -97,13 +91,10 @@ const About = () => {
 
                 {/* Bottom Accent */}
                 <div className="w-10 h-1 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 mt-7 group-hover:w-20 transition-all duration-300" />
-
               </div>
             </div>
           ))}
-
         </div>
-
       </div>
     </section>
   );
